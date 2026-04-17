@@ -1,0 +1,26 @@
+À FAZER
+
+- função para atacar
+	tipo de ilha
+
+- game loop
+	board q recebe ataque na tela
+	ia mode
+	pvp mode
+	end game
+		win game
+		quit game
+
+- função comunicação
+	ataque
+	pontuação
+	board adversário 
+	
+- função ia jogadora
+	gera ataque
+
+CONCLUÍDAS
+	
+-lê board
+
+- função print board
