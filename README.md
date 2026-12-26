@@ -1,4 +1,8 @@
-# 🚀 Armagedom — Simulador de Guerra Interplanetária
+<h1 align="center">🚀 Armagedom</h1>
+
+<p align="center">
+  Simulador de Guerra Interplanetária desenvolvido em C.
+</p>
 
 Projeto desenvolvido em **C** para a disciplina **Laboratório de Programação I**, com o objetivo de implementar um jogo de estratégia baseado em batalhas entre dois planetas, utilizando matrizes, estruturas de dados, algoritmos de ataque e comunicação via rede.
 
