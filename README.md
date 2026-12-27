@@ -12,7 +12,7 @@ Inspirado no episódio *A Taste of Armageddon* (*Um Gosto de Armagedon*), o proj
 
 Cada planeta é representado por um tabuleiro de 26 linhas e 26 colunas, no qual são distribuídas ilhas de diferentes formatos e populações. O objetivo é realizar ataques ao território adversário, identificar os acertos e destruir completamente suas ilhas.
 
-O programa disponibiliza modos de execução interativo e automático. No modo automático, uma estratégia de busca de alvos utiliza os resultados dos ataques para orientar as próximas jogadas.
+Na versão atual, a execução sem argumentos inicia uma simulação automática entre dois planetas controlados pela inteligência artificial. Os mapas são gerados aleatoriamente, e os resultados dos ataques são utilizados para orientar a seleção dos próximos alvos.
 
 ## ✨ Funcionalidades
 
@@ -22,8 +22,7 @@ O programa disponibiliza modos de execução interativo e automático. No modo a
 - 📊 **Contabilização de baixas:** acompanhar a população restante nos dois planetas.
 - 🏝️ **Identificação de ilhas destruídas:** reconhecer quando uma ilha perde todos os seus habitantes.
 - 🧠 **Inteligência artificial:** selecionar automaticamente os alvos e explorar posições próximas após um acerto.
-- 🎮 **Modo interativo:** permitir que o jogador escolha as coordenadas dos ataques.
-- 🤖 **Modo automático:** executar partidas sem intervenção humana.
+- 🤖 **Modo automático:** executar partidas entre dois jogadores controlados pela inteligência artificial.
 
 ## 🛠️ Tecnologias utilizadas
 
@@ -32,9 +31,9 @@ O programa disponibiliza modos de execução interativo e automático. No modo a
 - **Matrizes** — representação dos tabuleiros e dos territórios.
 - **Structs** — organização dos dados das ilhas.
 - **Alocação dinâmica de memória** — gerenciamento das estruturas utilizadas para armazenar as ilhas.
-- **Listas encadeadas:** implementação de pilhas para armazenar posições de ataque.
+- **Listas encadeadas** — implementação de pilhas para armazenar posições de ataque.
 - **Algoritmos aleatórios** — geração dos mapas e seleção de alvos.
-- **Bibliotecas padrão de C** — manipulação de arquivos, entrada e saída, geração de números aleatórios e controle de execução.
+- **Bibliotecas padrão de C** — manipulação de arquivos, entrada e saída e geração de números aleatórios.
 
 ## 🚀 Como executar
 
@@ -59,49 +58,22 @@ gcc armagedom.c -o armagedom
 
 ### ▶️ Execução
 
-O programa disponibiliza dois modos de execução.
-
-**Modo interativo**
-
-Permite que o jogador informe as coordenadas dos ataques durante a partida:
+Execute o programa sem argumentos para iniciar uma simulação automática:
 
 ```bash
 ./armagedom
 ```
 
-**Modo automático**
-
-Executa uma simulação entre dois planetas controlados pela inteligência artificial:
-
-```bash
-./armagedom -a
-```
-
 ## ⌨️ Argumentos do console
 
-O programa utiliza argumentos passados pelo terminal para selecionar o modo de execução.
+O programa recebe argumentos pelo terminal para executar a rotina de leitura de um arquivo de configuração do planeta.
 
 | Argumento | Descrição |
 |---|---|
-| `-a` | Ativa o modo automático, no qual os ataques são realizados pela inteligência artificial. |
-| Sem argumento | Inicia o modo interativo, permitindo informar manualmente as coordenadas dos ataques. |
+| `arquivo.txt` | Caminho do arquivo utilizado para carregar a configuração do planeta. |
+| `-a` | Opção prevista para selecionar a execução automática. O tratamento desse argumento ainda precisa de ajustes no código. |
 
-### 🎮 Interação durante a partida
-
-No modo interativo, o programa solicita as coordenadas do alvo pelo terminal.
-
-| Entrada | Descrição |
-|---|---|
-| `A-Z` | Identifica a linha do tabuleiro. |
-| `00-25` | Identifica a coluna do tabuleiro. |
-| `B15` | Exemplo de coordenada de ataque: linha B, coluna 15. |
-
-**Observações:**
-
-- As linhas são identificadas pelas letras de `A` a `Z`.
-- As colunas são numeradas de `0` a `25`.
-- Não é possível atacar novamente uma posição que já foi atingida.
-- Ao acertar uma ilha, o jogador continua realizando ataques até errar o alvo.
+**Observação:** a rotina que recebe argumentos espera o nome do arquivo como primeiro argumento e tenta abri-lo para leitura. A seleção do modo de execução ainda não está implementada corretamente.
 
 ## 🗺️ Representação do tabuleiro
 
@@ -134,8 +106,9 @@ O modo automático utiliza uma estratégia baseada nos resultados dos ataques an
 - Seleciona posições aleatórias para realizar os primeiros ataques.
 - Após acertar uma ilha, armazena posições próximas em uma pilha.
 - Prioriza os alvos armazenados para tentar atingir outras partes da mesma ilha.
-- Ajusta a seleção de posições conforme a população restante do planeta adversário.
-- Reinicia a estratégia de busca quando uma ilha é completamente destruída.
+- Quando não há posições prioritárias disponíveis, retoma a busca por novos alvos.
+
+A utilização de uma pilha permite explorar regiões próximas a um acerto, tornando a seleção dos ataques menos dependente de escolhas aleatórias.
 
 ## 🔗 Referências
 
