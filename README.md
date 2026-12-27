@@ -1,150 +1,143 @@
-<h1 align="center">🚀 Armagedom</h1>
+# <h1 align="center">🚀 Armagedom</h1>
 
-<p align="center">
-  Simulador de Guerra Interplanetária desenvolvido em C.
-</p>
+⚔️ Prepare sua estratégia, escolha seus alvos e enfrente um planeta adversário nesta simulação de guerra!
 
-Projeto desenvolvido em **C** para a disciplina **Laboratório de Programação I**, com o objetivo de implementar um jogo de estratégia baseado em batalhas entre dois planetas, utilizando matrizes, estruturas de dados, algoritmos de ataque e comunicação via rede.
+Jogo de estratégia desenvolvido em C como projeto final da disciplina **Laboratório de Programação I**, ministrada pelo professor João Araujo, na Universidade do Estado do Rio de Janeiro (UERJ).
+
+O projeto tem como objetivo implementar uma simulação de batalha entre dois planetas, utilizando matrizes para representar os territórios, estruturas de dados para auxiliar na estratégia de ataque e geração aleatória de mapas para posicionar as ilhas.
 
 ## 📖 Sobre o Projeto
 
-Inspirado no episódio *A Taste of Armageddon*, de Star Trek, o projeto apresenta uma simulação de guerra entre os planetas **Eminiar VII** e **Vendikar**.
+Inspirado no episódio *A Taste of Armageddon* (*Um Gosto de Armagedon*), o projeto apresenta uma simulação de guerra entre os planetas Eminiar VII e Vendikar.
 
-Após a destruição dos computadores responsáveis por simular uma guerra entre os dois planetas, surge a necessidade de desenvolver um novo sistema de combate. Nesse cenário, os jogadores assumem o controle de seus respectivos planetas e precisam localizar e destruir as ilhas do adversário.
+Cada planeta é representado por um tabuleiro de 26 linhas e 26 colunas, no qual são distribuídas ilhas de diferentes formatos e populações. O objetivo é realizar ataques ao território adversário, identificar os acertos e destruir completamente suas ilhas.
 
-O jogo utiliza uma interface em linha de comando (CLI), com um tabuleiro bidimensional que representa o território de cada planeta.
+O programa disponibiliza modos de execução interativo e automático. No modo automático, uma estratégia de busca de alvos utiliza os resultados dos ataques para orientar as próximas jogadas.
 
-## 🎮 Funcionamento do Jogo
+## ✨ Funcionalidades
 
-Cada planeta possui um tabuleiro de **26 × 26 posições**, identificado por linhas de A a Z e colunas de 0 a 25.
+- 🌍 **Geração de planetas:** criar tabuleiros com ilhas de diferentes formatos e orientações.
+- 🗺️ **Representação dos territórios:** exibir simultaneamente os tabuleiros dos dois planetas.
+- 💥 **Sistema de ataques:** selecionar coordenadas para realizar disparos e identificar acertos ou erros.
+- 📊 **Contabilização de baixas:** acompanhar a população restante nos dois planetas.
+- 🏝️ **Identificação de ilhas destruídas:** reconhecer quando uma ilha perde todos os seus habitantes.
+- 🧠 **Inteligência artificial:** selecionar automaticamente os alvos e explorar posições próximas após um acerto.
+- 🎮 **Modo interativo:** permitir que o jogador escolha as coordenadas dos ataques.
+- 🤖 **Modo automático:** executar partidas sem intervenção humana.
 
-O território é composto por 14 ilhas de diferentes formatos e tamanhos, totalizando uma população de 38 milhões de habitantes por planeta.
+## 🛠️ Tecnologias utilizadas
 
-### Tipos de ilhas
+- **C** — linguagem de programação.
+- **GCC** — compilador utilizado no projeto.
+- **Matrizes** — representação dos tabuleiros e dos territórios.
+- **Structs** — organização dos dados das ilhas.
+- **Alocação dinâmica de memória** — gerenciamento das estruturas utilizadas para armazenar as ilhas.
+- **Listas encadeadas:** implementação de pilhas para armazenar posições de ataque.
+- **Algoritmos aleatórios** — geração dos mapas e seleção de alvos.
+- **Bibliotecas padrão de C** — manipulação de arquivos, entrada e saída, geração de números aleatórios e controle de execução.
 
-| Tipo | Formato | Quantidade |
-|---|---|---:|
-| Ponto | 1 posição | 4 |
-| Pequena | 2 posições | 2 |
-| Maior | 4 posições | 2 |
-| Principal | 5 posições | 1 |
-| Quadrada | 2 × 2 posições | 2 |
-| Triangular | 3 posições | 3 |
+## 🚀 Como executar
 
-As ilhas podem estar posicionadas horizontalmente ou verticalmente, e sua disposição pode variar entre as partidas.
+### 📋 Pré-requisitos
 
-### Mecânica de combate
+- GCC instalado no computador.
+- Terminal compatível com comandos de sistema Unix.
 
-- Cada jogador realiza ataques indicando uma coordenada do tabuleiro.
-- Os ataques podem atingir o mar ou alguma ilha.
-- O resultado de cada ataque é registrado no mapa correspondente.
-- Quando uma ilha é completamente destruída, seu tipo é identificado.
-- O jogador continua atacando enquanto acertar uma ilha.
-- A partida termina quando toda a população do planeta adversário é eliminada.
-
-## 🧠 Inteligência Artificial
-
-O projeto também contempla um modo de jogo automático, no qual um algoritmo realiza os ataques sem intervenção humana.
-
-A estratégia implementada utiliza os resultados dos ataques anteriores para orientar as próximas jogadas. Quando uma ilha é atingida, o algoritmo procura explorar as posições próximas para tentar destruí-la completamente.
-
-Essa abordagem utiliza uma pilha para armazenar e organizar posições de ataque.
-
-## 🌐 Comunicação em Rede
-
-A proposta do projeto prevê partidas entre dois programas executados em computadores diferentes, utilizando comunicação por datagramas UDP.
-
-O repositório também contém exemplos separados de comunicação cliente-servidor:
-
-- **`talker.c`**: demonstra o envio de mensagens para outro computador.
-- **`listener.c`**: demonstra o recebimento de mensagens por meio de um socket UDP.
-
-A comunicação utiliza a biblioteca de sockets disponibilizada pelo sistema operacional.
-
-## 🛠️ Tecnologias e Conceitos
-
-- **Linguagem C:** implementação da lógica do jogo.
-- **Sockets UDP:** comunicação entre processos pela rede.
-- **Matrizes:** representação dos territórios e dos ataques.
-- **Structs:** representação das ilhas e suas propriedades.
-- **Alocação dinâmica de memória:** gerenciamento das estruturas utilizadas durante a partida.
-- **Listas encadeadas e pilhas:** organização dos movimentos da inteligência artificial.
-- **Manipulação de arquivos:** leitura das configurações iniciais dos planetas.
-
-## 📂 Estrutura do Repositório
-
-```text
-trabalho_final_armagedom/
-│
-├── battle.c          # Implementação principal do jogo
-├── listener.c        # Exemplo de recebimento de mensagens UDP
-├── talker.c          # Exemplo de envio de mensagens UDP
-├── projeto.txt       # Anotações de desenvolvimento
-├── Armagedom2024.pdf # Especificação original do trabalho
-├── LICENSE           # Licença MIT
-└── README.md         # Documentação do projeto
-```
-
-## ⚙️ Como Compilar
-
-É necessário possuir um compilador C, como o GCC, e um ambiente Linux ou compatível com as bibliotecas de sockets utilizadas.
-
-Para compilar o jogo principal:
+Verifique a instalação pelo terminal:
 
 ```bash
-gcc battle.c -o battle
+gcc --version
 ```
 
-Para compilar os exemplos de comunicação:
+### ⚙️ Compilação
+
+Compile o código-fonte:
 
 ```bash
-gcc listener.c -o listener
-gcc talker.c -o talker
+gcc armagedom.c -o armagedom
 ```
 
-## ▶️ Como Executar
+### ▶️ Execução
 
-Para iniciar o jogo principal:
+O programa disponibiliza dois modos de execução.
+
+**Modo interativo**
+
+Permite que o jogador informe as coordenadas dos ataques durante a partida:
 
 ```bash
-./battle
+./armagedom
 ```
 
-O código também possui uma rotina de jogo com configuração de planeta fornecida por arquivo, por meio da função de execução multiplayer.
+**Modo automático**
 
-Os exemplos de comunicação UDP podem ser executados separadamente:
-
-Terminal 1 — Listener:
+Executa uma simulação entre dois planetas controlados pela inteligência artificial:
 
 ```bash
-./listener
+./armagedom -a
 ```
 
-Terminal 2 — Talker:
+## ⌨️ Argumentos do console
 
-```bash
-./talker localhost
-```
+O programa utiliza argumentos passados pelo terminal para selecionar o modo de execução.
 
-Para comunicação entre computadores diferentes, substitua `localhost` pelo endereço IP do computador que executa o listener.
+| Argumento | Descrição |
+|---|---|
+| `-a` | Ativa o modo automático, no qual os ataques são realizados pela inteligência artificial. |
+| Sem argumento | Inicia o modo interativo, permitindo informar manualmente as coordenadas dos ataques. |
 
-## 📚 Documentação
+### 🎮 Interação durante a partida
 
-A especificação original do trabalho está disponível em:
+No modo interativo, o programa solicita as coordenadas do alvo pelo terminal.
 
-[Armagedom2024.pdf](./Armagedom2024.pdf)
+| Entrada | Descrição |
+|---|---|
+| `A-Z` | Identifica a linha do tabuleiro. |
+| `00-25` | Identifica a coluna do tabuleiro. |
+| `B15` | Exemplo de coordenada de ataque: linha B, coluna 15. |
 
-## 🎓 Contexto Acadêmico
+**Observações:**
 
-- **Disciplina:** Laboratório de Programação I
-- **Instituição:** Universidade do Estado do Rio de Janeiro (UERJ)
-- **Professor:** João Araujo
-- **Projeto:** Um Gosto de Armagedon
+- As linhas são identificadas pelas letras de `A` a `Z`.
+- As colunas são numeradas de `0` a `25`.
+- Não é possível atacar novamente uma posição que já foi atingida.
+- Ao acertar uma ilha, o jogador continua realizando ataques até errar o alvo.
 
-## 📄 Licença
+## 🗺️ Representação do tabuleiro
 
-Este projeto está disponibilizado sob a licença MIT. Consulte o arquivo [LICENSE](./LICENSE) para mais informações.
+O tabuleiro possui 26 linhas e 26 colunas. Cada posição representa um quadrante do planeta, com ilhas distribuídas em diferentes formatos.
 
----
+As ilhas são identificadas pelos seguintes caracteres:
 
-*Vida longa e próspera! 🖖*
+| Identificador | Tipo de ilha | População |
+|:---:|---|:---:|
+| `.` | Ilha de um quadrante | 1 milhão |
+| `i` | Ilha de dois quadrantes | 2 milhões |
+| `I` | Ilha de quatro quadrantes | 4 milhões |
+| `p` | Ilha de cinco quadrantes | 5 milhões |
+| `q` | Ilha de quatro quadrantes em formato especial | 4 milhões |
+| `t` | Ilha de três quadrantes em formato triangular | 3 milhões |
+
+Durante a partida, os ataques são representados por:
+
+| Símbolo | Significado |
+|:---:|---|
+| `~` | Posição não atingida ou mar. |
+| `X` | Ataque que atingiu o mar. |
+| `Y` | Ataque que atingiu uma ilha. |
+| `Z` | Ilha completamente destruída. |
+
+## 🧠 Inteligência artificial
+
+O modo automático utiliza uma estratégia baseada nos resultados dos ataques anteriores.
+
+- Seleciona posições aleatórias para realizar os primeiros ataques.
+- Após acertar uma ilha, armazena posições próximas em uma pilha.
+- Prioriza os alvos armazenados para tentar atingir outras partes da mesma ilha.
+- Ajusta a seleção de posições conforme a população restante do planeta adversário.
+- Reinicia a estratégia de busca quando uma ilha é completamente destruída.
+
+## 🔗 Referências
+
+- [Repositório do projeto](https://github.com/d0ugcarv/trabalho_final_armagedom)
+- *Star Trek* — episódio [A Taste of Armageddon](https://www.imdb.com/title/tt0708461/).
